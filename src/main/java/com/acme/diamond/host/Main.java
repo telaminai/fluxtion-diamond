@@ -14,6 +14,7 @@ import java.nio.file.Path;
  * <pre>java -jar target/fluxtion-diamond.jar [out/diamond-audit.yaml] [spring]</pre>
  * With {@code spring} it runs the processor generated from the Spring XML instead of the Java builder.
  */
+// docs:start example-main
 public final class Main {
     static final int[] SEQUENCE = {2, 3, 3, 4};
 
@@ -45,3 +46,4 @@ public final class Main {
         }
     }
 }
+// docs:end example-main

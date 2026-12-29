@@ -23,6 +23,7 @@ import java.util.function.ToIntFunction;
  *
  * <pre>java -cp target/fluxtion-diamond.jar com.acme.diamond.host.DomainMain &lt;domain&gt; [out/&lt;domain&gt;-audit.yaml]</pre>
  */
+// docs:start example-domain-main
 public final class DomainMain {
 
     /** One domain: its processor, the name of its bottom node, the inputs, and how to read the bottom node. */
@@ -81,3 +82,4 @@ public final class DomainMain {
         }
     }
 }
+// docs:end example-domain-main

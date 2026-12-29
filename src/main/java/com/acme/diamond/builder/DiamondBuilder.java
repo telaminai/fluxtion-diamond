@@ -13,6 +13,7 @@ import com.telamin.fluxtion.runtime.audit.EventLogControlEvent.LogLevel;
  * The diamond A -> B, A -> C, B -> D, C -> D. Each node names only its parents, in its constructor;
  * the compiler works out the dispatch order. The names given here are the node names in the audit log.
  */
+// docs:start example-diamond-builder
 public class DiamondBuilder implements FluxtionGraphBuilder {
     @Override
     public void buildGraph(EventProcessorConfig cfg) {
@@ -32,3 +33,4 @@ public class DiamondBuilder implements FluxtionGraphBuilder {
         cfg.setFormatSource(true);
     }
 }
+// docs:end example-diamond-builder

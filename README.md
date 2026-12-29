@@ -221,3 +221,5 @@ java -cp target/fluxtion-diamond.jar com.acme.diamond.host.DomainMain trading   
 ## Names
 
 The package names (`com.acme…`) and every name in the log are placeholders.
+
+Documentation snippet names are listed in [EXAMPLES.md](EXAMPLES.md). The default tests validate their balanced, unique markers without service access.

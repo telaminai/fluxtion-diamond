@@ -7,6 +7,7 @@ import com.telamin.fluxtion.builder.generation.config.EventProcessorConfig;
 import org.springframework.context.support.FileSystemXmlApplicationContext;
 
 /** Checks the XML definition in the same reusable build as the Java definitions. */
+// docs:start example-spring-diamond-builder
 public class SpringDiamondBuilder implements FluxtionGraphBuilder {
     @Override
     public void buildGraph(EventProcessorConfig config) {
@@ -24,3 +25,4 @@ public class SpringDiamondBuilder implements FluxtionGraphBuilder {
         config.setFormatSource(true);
     }
 }
+// docs:end example-spring-diamond-builder

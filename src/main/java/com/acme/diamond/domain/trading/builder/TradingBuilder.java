@@ -14,6 +14,7 @@ import com.telamin.fluxtion.runtime.audit.EventLogControlEvent.LogLevel;
  * in its constructor; the compiler works out the dispatch order. The names given here are the node names in
  * the audit log.
  */
+// docs:start example-trading-builder
 public class TradingBuilder implements FluxtionGraphBuilder {
     @Override
     public void buildGraph(EventProcessorConfig cfg) {
@@ -33,3 +34,4 @@ public class TradingBuilder implements FluxtionGraphBuilder {
         cfg.setFormatSource(true);
     }
 }
+// docs:end example-trading-builder
