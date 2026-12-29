@@ -1,0 +1,8 @@
+{
+  "format": "fluxtion-request-digest/2",
+  "processor": "com.acme.diamond.domain.trading.generated.TradingProcessor",
+  "relocatableBase": null,
+  "requestDigest": "1f4c214d98f7fd9fb871f702c77d723f3b75c6a848e2d5994bab44699af2516b",
+  "signed": false,
+  "sourceDigest": "f8dd117a116fa41f9a8b47c1f250f3f6814506527ce8f178321cd81180db0ac7"
+}

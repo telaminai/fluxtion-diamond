@@ -1,0 +1,8 @@
+{
+  "format": "fluxtion-request-digest/2",
+  "processor": "com.acme.diamond.domain.logistics.generated.LogisticsProcessor",
+  "relocatableBase": null,
+  "requestDigest": "49c5e0e90ca4c9f9d4a4bc46f80b2705da576725981f0ce88a3a87f4b339d710",
+  "signed": false,
+  "sourceDigest": "1f7e1d2c467d5e3623daa1efe0f5870f67b03e6f0b49514fb5fbc0a04601345f"
+}

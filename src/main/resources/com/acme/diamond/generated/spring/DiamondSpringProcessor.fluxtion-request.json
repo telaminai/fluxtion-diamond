@@ -1,0 +1,8 @@
+{
+  "format": "fluxtion-request-digest/2",
+  "processor": "com.acme.diamond.generated.spring.DiamondSpringProcessor",
+  "relocatableBase": null,
+  "requestDigest": "430d6b75b23c78c59c363cd1d9b4a02ea532b986634029562f63350fba637082",
+  "signed": false,
+  "sourceDigest": "714d2b637a425cc84e66bdd6b97cf9903ec6f10502f5d65b72e1879349892621"
+}

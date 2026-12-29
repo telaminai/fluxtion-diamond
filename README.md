@@ -36,26 +36,38 @@ time it runs, so the log shows what ran and what each node saw.
 | `sample/diamond-spring-audit.yaml` | the same run through the Spring-generated processor | produced by `Main` |
 | `sample/run-console*.txt` | what `Main` printed on those runs | produced by `Main` |
 
-The only generated file that was edited is the comment at the top of each processor: the generator writes its
-own licence header, and `regen.sh` swaps it for a neutral one. Nothing below that header is touched.
+Generated source keeps the compiler's header. Regenerate from the definitions; do not edit the dispatcher.
 
 ## Build and run
 
-You need Java 21. Maven comes through the wrapper.
+Use Java 21. Maven comes through the wrapper.
 
+```sh
+./mvnw clean package
+./mvnw package
+java -jar target/fluxtion-diamond.jar
+java -jar target/fluxtion-diamond.jar out/spring.yaml spring
 ```
-./mvnw package                                         # compiles the committed generated source and runs the test
-java -jar target/fluxtion-diamond.jar                  # writes out/diamond-audit.yaml
-java -jar target/fluxtion-diamond.jar out/spring.yaml spring   # the same, through the Spring-generated processor
-```
 
-The default build needs no Fluxtion API key, because the generated processor is committed. To regenerate it
-from the builder and the Spring XML, run `./regen.sh`. That calls the hosted Fluxtion compiler through the
-Fluxtion Maven plugin, which reads your key from `~/.fluxtion/fluxtion.apiKeyFile` itself.
+The build compiles the definitions, checks their request stamps, compiles the staged processors and then
+promotes generated output. Both a clean checkout build and a second unchanged build reuse the committed
+processors without a compiler sign-in. A changed definition requires regeneration; without a sign-in the
+build stops with a diagnostic rather than silently using an old processor. The XML definition is included
+through `SpringDiamondBuilder`, so it is checked alongside all five Java definitions.
 
-Versions used: Fluxtion runtime and builder API 1.1.2, Fluxtion BOM and builder 1.0.79 (the generated header
-records `api version 1.1.2`, `target generator version 1.0.79`), fluxtion-maven-plugin 1.3.0, Spring 6.2.3
-(Spring variant only), JUnit 5.11.4.
+To force regeneration, sign in using `./mvnw fluxtion:login`, then run `./regen.sh`. Regeneration uses the
+hosted compiler and is a separate operation from running the examples. The script runs the tests and keeps
+the generated headers intact. After renaming a processor, use a clean build to remove old class files.
+
+Versions: BOM **1.1.0** selects runtime/builder API **1.2.0** and builder **1.1.0**; Maven plugin **1.3.5**,
+Spring **6.2.3**, JUnit **5.11.4**. Change the BOM property in `pom.xml` to update the paired Fluxtion
+libraries. The Maven plugin has its own version property.
+
+The twelve checks cover both diamond definitions, the four domain variants and all six command-line
+runs. Domain values are calculated from the documented formulas, including the duplicate input that
+must not run the bottom node again. The numeric results match the earlier runtime 1.1.2 examples.
+See the [1.2.0 upgrade guide](https://telaminai.github.io/fluxtion/release-notes/upgrade-1.2.0/)
+for the changed audit and dispatch contracts.
 
 ## Open it in the analyser
 
@@ -64,22 +76,23 @@ Open `sample/diamond-audit.yaml` (**Audit log ▸ Open log…**) and then
 `src/main/java` as a source root if you want the analyser to show the node classes and the generated
 processor next to the records.
 
-Checked with analyser 1.34.0: it reads all 6 records, recognises the stream-end marker (`streamEnd: complete`,
-6 declared, 6 read), pairs the graph ("the graph declares all 4 node(s) this log writes"), finds audit logging
-enabled, reports dispatch order as total, and scores coverage 4 of 4 (`a`, `b`, `c`, `d`).
+The earlier sample was checked with analyser 1.34.0. The refreshed files use runtime 1.2.0's audit
+format; that earlier analyser check is not a compatibility claim for these files. Use an analyser
+release that supports the new format. The stream-end marker is `streamEnd: normal`.
 
 ## What to look at
 
 ### 1. The generated dispatcher
 
-Open `DiamondProcessor.java` and find `handleEvent(X typedEvent)`. This is the whole of what happens when an
-`X` arrives:
+Open `DiamondProcessor.java` and find `handleEvent(X typedEvent)`. The following excerpt shows the dispatch and result accumulation when an
+`X` arrives (audit calls are omitted):
 
 ```java
 isDirty_a = a.onX(typedEvent);
-if (guardCheck_b()) { isDirty_b = b.recalculate(); }
-if (guardCheck_c()) { isDirty_c = c.recalculate(); }
-if (guardCheck_d()) { d.recalculate(); }
+changedAcc |= isDirty_a;
+if (guardCheck_b()) { isDirty_b = b.recalculate(); changedAcc |= isDirty_b; }
+if (guardCheck_c()) { isDirty_c = c.recalculate(); changedAcc |= isDirty_c; }
+if (guardCheck_d()) { changedAcc |= d.recalculate(); }
 afterEvent();
 ```
 
@@ -93,10 +106,10 @@ private boolean guardCheck_d() { return isDirty_b | isDirty_c; }
 
 (The audit calls between these lines are left out here.) Things worth noticing, all read from that file:
 
-- The order is fixed in the code: A, then B, then C, then D. Nothing decides it at run time.
+- This generated file calls A, B, C, then D. Dependencies require A before B/C and B/C before D; the relative order of independent B and C is not a public ordering guarantee.
 - D is called from one place, once, after both B and C. Its guard is "B changed **or** C changed".
 - The `true` or `false` a node returns is stored in a dirty flag, and the children's guards read that flag.
-  D's return value is not stored anywhere, because nothing depends on D.
+  D needs no downstream dirty flag, but its return value contributes to `changedAcc`.
 - `afterEvent()` clears the dirty flags, so each event starts clean.
 - There is no special case for the first event. The only conditions are the dirty flags.
 - None of the node classes refers to the processor, and the processor is not written by hand.
@@ -166,9 +179,9 @@ times.
 
 ### 5. Builder and Spring XML
 
-`DiamondBuilder` and `src/main/spring/diamond.xml` describe the same graph in two ways. When regenerated for
-this commit, the two generated processors were identical apart from the class name, the package and the header
-comment, and the two GraphML files were identical apart from the class name.
+`DiamondBuilder` and `src/main/spring/diamond.xml` describe the same graph in two ways. Both definitions
+are checked with the same four events and expected values. Their generated files also carry definition-specific
+metadata, so equivalent behaviour does not imply byte-identical source.
 
 ## How the audit log is produced
 

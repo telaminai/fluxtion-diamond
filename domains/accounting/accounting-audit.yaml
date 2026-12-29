@@ -1,27 +1,27 @@
 ---
 eventLogRecord: 
     eventTime: -1
-    logTime: 1792329245391
+    logTime: 1798545334857
     groupingId: null
     event: EventLogControlEvent
     eventToString: EventLogConfig{level=null, logRecordProcessor=YamlAuditFile, sourceId=null, groupId=null}
     thread: main
     nodeLogs: 
-    endTime: 1792329245391
+    endTime: 1798545334857
 ---
 eventLogRecord: 
-    eventTime: 1792329245391
-    logTime: 1792329245391
+    eventTime: 1798545334858
+    logTime: 1798545334858
     groupingId: null
     event: LifecycleEvent
     eventToString: Init
     thread: main
     nodeLogs: 
-    endTime: 1792329245391
+    endTime: 1798545334858
 ---
 eventLogRecord: 
-    eventTime: 1792329245391
-    logTime: 1792329245391
+    eventTime: 1798545334858
+    logTime: 1798545334858
     groupingId: null
     event: InvoiceLine
     eventToString: InvoiceLine[net=400]
@@ -31,11 +31,11 @@ eventLogRecord:
         - discount: { thread: main, method: recalculate, annotation: OnTrigger, net: 400, discount: 0, changed: false}
         - tax: { thread: main, method: recalculate, annotation: OnTrigger, net: 400, tax: 80, gross: 480, changed: true}
         - total: { thread: main, method: recalculate, annotation: OnTrigger, gross: 480, discount: 0, total: 480, invocations: 1}
-    endTime: 1792329245397
+    endTime: 1798545334863
 ---
 eventLogRecord: 
-    eventTime: 1792329245402
-    logTime: 1792329245402
+    eventTime: 1798545334867
+    logTime: 1798545334867
     groupingId: null
     event: InvoiceLine
     eventToString: InvoiceLine[net=600]
@@ -45,22 +45,22 @@ eventLogRecord:
         - discount: { thread: main, method: recalculate, annotation: OnTrigger, net: 600, discount: 0, changed: false}
         - tax: { thread: main, method: recalculate, annotation: OnTrigger, net: 600, tax: 120, gross: 720, changed: true}
         - total: { thread: main, method: recalculate, annotation: OnTrigger, gross: 720, discount: 0, total: 720, invocations: 2}
-    endTime: 1792329245402
+    endTime: 1798545334867
 ---
 eventLogRecord: 
-    eventTime: 1792329245402
-    logTime: 1792329245402
+    eventTime: 1798545334868
+    logTime: 1798545334868
     groupingId: null
     event: InvoiceLine
     eventToString: InvoiceLine[net=600]
     thread: main
     nodeLogs: 
         - line: { thread: main, method: onInvoiceLine, annotation: OnEventHandler, net: 600, changed: false}
-    endTime: 1792329245402
+    endTime: 1798545334868
 ---
 eventLogRecord: 
-    eventTime: 1792329245402
-    logTime: 1792329245402
+    eventTime: 1798545334868
+    logTime: 1798545334868
     groupingId: null
     event: InvoiceLine
     eventToString: InvoiceLine[net=1200]
@@ -70,7 +70,7 @@ eventLogRecord:
         - discount: { thread: main, method: recalculate, annotation: OnTrigger, net: 1200, discount: 120, changed: true}
         - tax: { thread: main, method: recalculate, annotation: OnTrigger, net: 1200, tax: 240, gross: 1440, changed: true}
         - total: { thread: main, method: recalculate, annotation: OnTrigger, gross: 1440, discount: 120, total: 1320, invocations: 3}
-    endTime: 1792329245402
+    endTime: 1798545334868
 ---
 eventLogRecord:
   streamEnd: normal

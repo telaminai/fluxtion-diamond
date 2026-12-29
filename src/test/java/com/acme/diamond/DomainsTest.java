@@ -30,11 +30,20 @@ class DomainsTest {
         D bottom = flow.getNodeById(domain.bottom());
 
         int[] runs = {1, 1, 0, 1};
+        // Hand-calculated from the documented formulas, not captured processor output.
+        int[] expected = switch (domain.id()) {
+            case "mathematics" -> new int[]{4, 5, 5, 7}; // 3 * floor(n/3) + n%3
+            case "accounting" -> new int[]{480, 720, 720, 1320}; // net + 20% tax - volume discount
+            case "logistics" -> new int[]{16, 19, 19, 35}; // 10 * ceil(items/20) + 3 * ceil(items/6)
+            case "trading" -> new int[]{216, 206, 206, 202}; // 20% of ten units + unrealised loss
+            default -> throw new AssertionError(domain.id());
+        };
         int[] seq = domain.sequence();
         assertEquals(seq[1], seq[2], "the third input repeats the second");
         for (int i = 0; i < seq.length; i++) {
             int before = domain.invocations().applyAsInt(bottom);
             flow.onEvent(domain.event().apply(seq[i]));
+            assertEquals(expected[i], domain.value().applyAsInt(bottom), "value for input " + seq[i]);
             assertEquals(runs[i], domain.invocations().applyAsInt(bottom) - before,
                     domain.bottom() + " runs for input " + seq[i]);
         }

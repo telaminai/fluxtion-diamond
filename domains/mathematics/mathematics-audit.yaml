@@ -1,27 +1,27 @@
 ---
 eventLogRecord: 
     eventTime: -1
-    logTime: 1792329245311
+    logTime: 1798545334773
     groupingId: null
     event: EventLogControlEvent
     eventToString: EventLogConfig{level=null, logRecordProcessor=YamlAuditFile, sourceId=null, groupId=null}
     thread: main
     nodeLogs: 
-    endTime: 1792329245312
+    endTime: 1798545334773
 ---
 eventLogRecord: 
-    eventTime: 1792329245312
-    logTime: 1792329245312
+    eventTime: 1798545334773
+    logTime: 1798545334773
     groupingId: null
     event: LifecycleEvent
     eventToString: Init
     thread: main
     nodeLogs: 
-    endTime: 1792329245312
+    endTime: 1798545334773
 ---
 eventLogRecord: 
-    eventTime: 1792329245312
-    logTime: 1792329245312
+    eventTime: 1798545334773
+    logTime: 1798545334773
     groupingId: null
     event: Operand
     eventToString: Operand[value=4]
@@ -31,11 +31,11 @@ eventLogRecord:
         - quotient: { thread: main, method: recalculate, annotation: OnTrigger, n: 4, value: 1, changed: true}
         - remainder: { thread: main, method: recalculate, annotation: OnTrigger, n: 4, value: 1, changed: true}
         - recombination: { thread: main, method: recalculate, annotation: OnTrigger, quotient: 1, remainder: 1, value: 4, invocations: 1}
-    endTime: 1792329245318
+    endTime: 1798545334779
 ---
 eventLogRecord: 
-    eventTime: 1792329245323
-    logTime: 1792329245323
+    eventTime: 1798545334784
+    logTime: 1798545334784
     groupingId: null
     event: Operand
     eventToString: Operand[value=5]
@@ -45,22 +45,22 @@ eventLogRecord:
         - quotient: { thread: main, method: recalculate, annotation: OnTrigger, n: 5, value: 1, changed: false}
         - remainder: { thread: main, method: recalculate, annotation: OnTrigger, n: 5, value: 2, changed: true}
         - recombination: { thread: main, method: recalculate, annotation: OnTrigger, quotient: 1, remainder: 2, value: 5, invocations: 2}
-    endTime: 1792329245323
+    endTime: 1798545334785
 ---
 eventLogRecord: 
-    eventTime: 1792329245323
-    logTime: 1792329245323
+    eventTime: 1798545334785
+    logTime: 1798545334785
     groupingId: null
     event: Operand
     eventToString: Operand[value=5]
     thread: main
     nodeLogs: 
         - dividend: { thread: main, method: onOperand, annotation: OnEventHandler, n: 5, value: 5, changed: false}
-    endTime: 1792329245323
+    endTime: 1798545334785
 ---
 eventLogRecord: 
-    eventTime: 1792329245323
-    logTime: 1792329245323
+    eventTime: 1798545334785
+    logTime: 1798545334785
     groupingId: null
     event: Operand
     eventToString: Operand[value=7]
@@ -70,7 +70,7 @@ eventLogRecord:
         - quotient: { thread: main, method: recalculate, annotation: OnTrigger, n: 7, value: 2, changed: true}
         - remainder: { thread: main, method: recalculate, annotation: OnTrigger, n: 7, value: 1, changed: true}
         - recombination: { thread: main, method: recalculate, annotation: OnTrigger, quotient: 2, remainder: 1, value: 7, invocations: 3}
-    endTime: 1792329245323
+    endTime: 1798545334785
 ---
 eventLogRecord:
   streamEnd: normal

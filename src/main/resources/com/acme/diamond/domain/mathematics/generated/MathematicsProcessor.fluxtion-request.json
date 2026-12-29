@@ -1,0 +1,8 @@
+{
+  "format": "fluxtion-request-digest/2",
+  "processor": "com.acme.diamond.domain.mathematics.generated.MathematicsProcessor",
+  "relocatableBase": null,
+  "requestDigest": "47c01c6f9cbc6cf7dd6702780e25645192a9f7580e77f94aa28e9aeb7871813c",
+  "signed": false,
+  "sourceDigest": "c0e4ba58db9ce97c6d95f4d3bf2769fa3e7376e7ccada1143a40239ba08a88d7"
+}

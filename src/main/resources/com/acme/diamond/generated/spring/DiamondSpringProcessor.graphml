@@ -24,7 +24,7 @@
     <graph edgedefault="directed">
         <data key="fluxtion.metaVersion">1.0</data>
         <data key="fluxtion.sourceFingerprint">15043209f2d911fdd97527236c670454b3b3a68385b03d744193d412c819e497</data>
-        <data key="fluxtion.toolchainVersion">1.0.79</data>
+        <data key="fluxtion.toolchainVersion">1.1.0</data>
         <data key="fluxtion.nodeCount">15</data>
         <data key="fluxtion.authoredNodeCount">4</data>
         <node id="ClockStrategyEvent">

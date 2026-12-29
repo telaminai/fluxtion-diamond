@@ -1,27 +1,27 @@
 ---
 eventLogRecord: 
     eventTime: -1
-    logTime: 1792329245545
+    logTime: 1798545335034
     groupingId: null
     event: EventLogControlEvent
     eventToString: EventLogConfig{level=null, logRecordProcessor=YamlAuditFile, sourceId=null, groupId=null}
     thread: main
     nodeLogs: 
-    endTime: 1792329245545
+    endTime: 1798545335034
 ---
 eventLogRecord: 
-    eventTime: 1792329245545
-    logTime: 1792329245545
+    eventTime: 1798545335035
+    logTime: 1798545335035
     groupingId: null
     event: LifecycleEvent
     eventToString: Init
     thread: main
     nodeLogs: 
-    endTime: 1792329245546
+    endTime: 1798545335035
 ---
 eventLogRecord: 
-    eventTime: 1792329245546
-    logTime: 1792329245546
+    eventTime: 1798545335035
+    logTime: 1798545335035
     groupingId: null
     event: Trade
     eventToString: Trade[price=98]
@@ -31,11 +31,11 @@ eventLogRecord:
         - pnl: { thread: main, method: recalculate, annotation: OnTrigger, price: 98, pnl: -20, changed: true}
         - position: { thread: main, method: recalculate, annotation: OnTrigger, price: 98, quantity: 10, marketValue: 980, changed: true}
         - risk: { thread: main, method: recalculate, annotation: OnTrigger, marketValue: 980, pnl: -20, margin: 216, invocations: 1}
-    endTime: 1792329245551
+    endTime: 1798545335041
 ---
 eventLogRecord: 
-    eventTime: 1792329245556
-    logTime: 1792329245556
+    eventTime: 1798545335048
+    logTime: 1798545335048
     groupingId: null
     event: Trade
     eventToString: Trade[price=103]
@@ -45,22 +45,22 @@ eventLogRecord:
         - pnl: { thread: main, method: recalculate, annotation: OnTrigger, price: 103, pnl: 30, changed: true}
         - position: { thread: main, method: recalculate, annotation: OnTrigger, price: 103, quantity: 10, marketValue: 1030, changed: true}
         - risk: { thread: main, method: recalculate, annotation: OnTrigger, marketValue: 1030, pnl: 30, margin: 206, invocations: 2}
-    endTime: 1792329245556
+    endTime: 1798545335048
 ---
 eventLogRecord: 
-    eventTime: 1792329245556
-    logTime: 1792329245556
+    eventTime: 1798545335048
+    logTime: 1798545335048
     groupingId: null
     event: Trade
     eventToString: Trade[price=103]
     thread: main
     nodeLogs: 
         - trade: { thread: main, method: onTrade, annotation: OnEventHandler, price: 103, changed: false}
-    endTime: 1792329245556
+    endTime: 1798545335048
 ---
 eventLogRecord: 
-    eventTime: 1792329245556
-    logTime: 1792329245556
+    eventTime: 1798545335048
+    logTime: 1798545335048
     groupingId: null
     event: Trade
     eventToString: Trade[price=101]
@@ -70,7 +70,7 @@ eventLogRecord:
         - pnl: { thread: main, method: recalculate, annotation: OnTrigger, price: 101, pnl: 10, changed: true}
         - position: { thread: main, method: recalculate, annotation: OnTrigger, price: 101, quantity: 10, marketValue: 1010, changed: true}
         - risk: { thread: main, method: recalculate, annotation: OnTrigger, marketValue: 1010, pnl: 10, margin: 202, invocations: 3}
-    endTime: 1792329245556
+    endTime: 1798545335048
 ---
 eventLogRecord:
   streamEnd: normal

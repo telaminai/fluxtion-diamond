@@ -1,27 +1,27 @@
 ---
 eventLogRecord: 
     eventTime: -1
-    logTime: 1792247960834
+    logTime: 1798545334685
     groupingId: null
     event: EventLogControlEvent
     eventToString: EventLogConfig{level=null, logRecordProcessor=YamlAuditFile, sourceId=null, groupId=null}
     thread: main
     nodeLogs: 
-    endTime: 1792247960834
+    endTime: 1798545334686
 ---
 eventLogRecord: 
-    eventTime: 1792247960834
-    logTime: 1792247960834
+    eventTime: 1798545334686
+    logTime: 1798545334686
     groupingId: null
     event: LifecycleEvent
     eventToString: Init
     thread: main
     nodeLogs: 
-    endTime: 1792247960834
+    endTime: 1798545334686
 ---
 eventLogRecord: 
-    eventTime: 1792247960834
-    logTime: 1792247960834
+    eventTime: 1798545334686
+    logTime: 1798545334686
     groupingId: null
     event: X
     eventToString: X[value=2]
@@ -31,11 +31,11 @@ eventLogRecord:
         - b: { thread: main, method: recalculate, annotation: OnTrigger, a: 2, value: 1, changed: true}
         - c: { thread: main, method: recalculate, annotation: OnTrigger, a: 2, value: 6, changed: true}
         - d: { thread: main, method: recalculate, annotation: OnTrigger, b: 1, c: 6, value: 106, invocations: 1}
-    endTime: 1792247960840
+    endTime: 1798545334692
 ---
 eventLogRecord: 
-    eventTime: 1792247960845
-    logTime: 1792247960845
+    eventTime: 1798545334698
+    logTime: 1798545334698
     groupingId: null
     event: X
     eventToString: X[value=3]
@@ -45,22 +45,22 @@ eventLogRecord:
         - b: { thread: main, method: recalculate, annotation: OnTrigger, a: 3, value: 1, changed: false}
         - c: { thread: main, method: recalculate, annotation: OnTrigger, a: 3, value: 9, changed: true}
         - d: { thread: main, method: recalculate, annotation: OnTrigger, b: 1, c: 9, value: 109, invocations: 2}
-    endTime: 1792247960845
+    endTime: 1798545334698
 ---
 eventLogRecord: 
-    eventTime: 1792247960845
-    logTime: 1792247960845
+    eventTime: 1798545334698
+    logTime: 1798545334698
     groupingId: null
     event: X
     eventToString: X[value=3]
     thread: main
     nodeLogs: 
         - a: { thread: main, method: onX, annotation: OnEventHandler, x: 3, value: 3, changed: false}
-    endTime: 1792247960845
+    endTime: 1798545334698
 ---
 eventLogRecord: 
-    eventTime: 1792247960845
-    logTime: 1792247960845
+    eventTime: 1798545334698
+    logTime: 1798545334698
     groupingId: null
     event: X
     eventToString: X[value=4]
@@ -70,7 +70,7 @@ eventLogRecord:
         - b: { thread: main, method: recalculate, annotation: OnTrigger, a: 4, value: 2, changed: true}
         - c: { thread: main, method: recalculate, annotation: OnTrigger, a: 4, value: 12, changed: true}
         - d: { thread: main, method: recalculate, annotation: OnTrigger, b: 2, c: 12, value: 212, invocations: 3}
-    endTime: 1792247960845
+    endTime: 1798545334698
 ---
 eventLogRecord:
   streamEnd: normal

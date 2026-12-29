@@ -41,7 +41,7 @@ public final class Main {
                         x, d.value(), d.invocations() - before);
             }
             audit.close();
-            System.out.printf("%d audit records -> %s%n", audit.records(), file);
+            System.out.printf("%d audit records -> %s%n", audit.records(), file.getFileName());
         }
     }
 }

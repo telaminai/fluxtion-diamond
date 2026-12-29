@@ -13,21 +13,17 @@
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <fluxtion.runtime.version>1.1.2</fluxtion.runtime.version>
-        <fluxtion.bom.version>1.0.79</fluxtion.bom.version>
-        <fluxtion.maven-plugin.version>1.3.0</fluxtion.maven-plugin.version>
-        <!-- the Spring version fluxtion-builder 1.0.79 is built against (its provided dependency) -->
+        <fluxtion.bom.version>1.1.0</fluxtion.bom.version>
+        <fluxtion.maven-plugin.version>1.3.5</fluxtion.maven-plugin.version>
+        <!-- Spring is a provided dependency of the builder. -->
         <spring.version>6.2.3</spring.version>
+        <fluxtion.regenerate>false</fluxtion.regenerate>
+        <fluxtion.promote.skip>false</fluxtion.promote.skip>
+        <diamond.generated.exclude>**/generated/**</diamond.generated.exclude>
     </properties>
 
     <dependencyManagement>
         <dependencies>
-            <!-- builder-api is versioned with the runtime; pinned before the BOM import so it wins -->
-            <dependency>
-                <groupId>com.telamin.fluxtion</groupId>
-                <artifactId>fluxtion-builder-api</artifactId>
-                <version>${fluxtion.runtime.version}</version>
-            </dependency>
             <dependency>
                 <groupId>com.telamin.fluxtion</groupId>
                 <artifactId>fluxtion-bom</artifactId>
@@ -42,12 +38,17 @@
         <dependency>
             <groupId>com.telamin.fluxtion</groupId>
             <artifactId>fluxtion-runtime</artifactId>
-            <version>${fluxtion.runtime.version}</version>
         </dependency>
         <!-- needed only at build time, when the builder runs; the generated processor needs only the runtime -->
         <dependency>
             <groupId>com.telamin.fluxtion</groupId>
             <artifactId>fluxtion-builder</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-context</artifactId>
+            <version>${spring.version}</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
@@ -83,6 +84,124 @@
     <build>
         <finalName>fluxtion-diamond</finalName>
         <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <version>3.3.1</version>
+            </plugin>
+            <!-- Starter ordering: resources, model compile, scan; then staged compile and promotion.
+                 Hosts load processors by name, so the model can always exclude generated packages.
+                 This also lets an incompatible old processor be replaced after a definition edit. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <executions>
+                    <execution>
+                        <id>default-compile</id>
+                        <phase>process-resources</phase>
+                        <configuration><excludes><exclude>${diamond.generated.exclude}</exclude></excludes></configuration>
+                    </execution>
+                    <execution>
+                        <id>compile-generated</id>
+                        <phase>compile</phase>
+                        <goals><goal>compile</goal></goals>
+                        <configuration>
+                            <compileSourceRoots><compileSourceRoot>${project.build.directory}/fluxtion-staging/java</compileSourceRoot></compileSourceRoots>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>com.telamin.fluxtion</groupId>
+                <artifactId>fluxtion-maven-plugin</artifactId>
+                <version>${fluxtion.maven-plugin.version}</version>
+                <executions>
+                    <execution>
+                        <id>ensure-processors</id>
+                        <phase>process-resources</phase>
+                        <goals><goal>scan</goal></goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}/fluxtion-staging/java</outputDirectory>
+                            <resourcesDirectory>${project.build.directory}/fluxtion-staging/resources</resourcesDirectory>
+                            <ensureProcessor>true</ensureProcessor>
+                            <ensureSourceDirectory>${project.build.sourceDirectory}</ensureSourceDirectory>
+                            <ensureResourcesDirectory>${project.basedir}/src/main/resources</ensureResourcesDirectory>
+                            <regenerate>${fluxtion.regenerate}</regenerate>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>promote-generated-1</id>
+                        <phase>compile</phase>
+                        <goals><goal>promote</goal></goals>
+                        <configuration>
+                            <skip>${fluxtion.promote.skip}</skip>
+                            <generatedPackage>com.acme.diamond.generated</generatedPackage>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>promote-generated-spring</id>
+                        <phase>compile</phase>
+                        <goals><goal>promote</goal></goals>
+                        <configuration>
+                            <skip>${fluxtion.promote.skip}</skip>
+                            <generatedPackage>com.acme.diamond.generated.spring</generatedPackage>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>promote-generated-2</id>
+                        <phase>compile</phase>
+                        <goals><goal>promote</goal></goals>
+                        <configuration>
+                            <skip>${fluxtion.promote.skip}</skip>
+                            <generatedPackage>com.acme.diamond.domain.accounting.generated</generatedPackage>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>promote-generated-3</id>
+                        <phase>compile</phase>
+                        <goals><goal>promote</goal></goals>
+                        <configuration>
+                            <skip>${fluxtion.promote.skip}</skip>
+                            <generatedPackage>com.acme.diamond.domain.logistics.generated</generatedPackage>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>promote-generated-4</id>
+                        <phase>compile</phase>
+                        <goals><goal>promote</goal></goals>
+                        <configuration>
+                            <skip>${fluxtion.promote.skip}</skip>
+                            <generatedPackage>com.acme.diamond.domain.mathematics.generated</generatedPackage>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>promote-generated-5</id>
+                        <phase>compile</phase>
+                        <goals><goal>promote</goal></goals>
+                        <configuration>
+                            <skip>${fluxtion.promote.skip}</skip>
+                            <generatedPackage>com.acme.diamond.domain.trading.generated</generatedPackage>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-clean-plugin</artifactId>
+                <version>3.2.0</version>
+                <executions>
+                    <execution>
+                        <id>clear-staging</id>
+                        <phase>initialize</phase>
+                        <goals><goal>clean</goal></goals>
+                        <configuration>
+                            <excludeDefaultDirectories>true</excludeDefaultDirectories>
+                            <filesets><fileset><directory>${project.build.directory}/fluxtion-staging</directory></fileset></filesets>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
@@ -122,81 +241,18 @@
     </build>
 
     <profiles>
-        <!-- Regenerate the processor from DiamondBuilder (hosted Fluxtion compiler, API key needed):
-             ./regen.sh. The default build compiles the committed generated source and needs no key. -->
+        <!-- Force all six definitions, including the XML one, through generation. -->
         <profile>
             <id>regen</id>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>com.telamin.fluxtion</groupId>
-                        <artifactId>fluxtion-maven-plugin</artifactId>
-                        <version>${fluxtion.maven-plugin.version}</version>
-                        <executions>
-                            <execution>
-                                <phase>process-classes</phase>
-                                <goals><goal>scan</goal></goals>
-                            </execution>
-                        </executions>
-                    </plugin>
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-compiler-plugin</artifactId>
-                        <executions>
-                            <execution>
-                                <id>compile-generated</id>
-                                <phase>process-classes</phase>
-                                <goals><goal>compile</goal></goals>
-                            </execution>
-                        </executions>
-                    </plugin>
-                </plugins>
-            </build>
+            <properties><fluxtion.regenerate>true</fluxtion.regenerate></properties>
         </profile>
-        <!-- The same graph from Spring XML (src/main/spring/diamond.xml) -> DiamondSpringProcessor.
-             Hosted compiler, API key needed: ./regen.sh does both. -->
         <profile>
-            <id>regen-spring</id>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>com.telamin.fluxtion</groupId>
-                        <artifactId>fluxtion-maven-plugin</artifactId>
-                        <version>${fluxtion.maven-plugin.version}</version>
-                        <dependencies>
-                            <!-- the spring goal loads Spring in the plugin's own class realm -->
-                            <dependency>
-                                <groupId>org.springframework</groupId>
-                                <artifactId>spring-context</artifactId>
-                                <version>${spring.version}</version>
-                            </dependency>
-                        </dependencies>
-                        <executions>
-                            <execution>
-                                <id>spring-diamond</id>
-                                <phase>compile</phase>
-                                <goals><goal>springToFluxtion</goal></goals>
-                                <configuration>
-                                    <springFile>src/main/spring/diamond.xml</springFile>
-                                    <packageName>com.acme.diamond.generated.spring</packageName>
-                                    <className>DiamondSpringProcessor</className>
-                                </configuration>
-                            </execution>
-                        </executions>
-                    </plugin>
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-compiler-plugin</artifactId>
-                        <executions>
-                            <execution>
-                                <id>compile-generated</id>
-                                <phase>process-classes</phase>
-                                <goals><goal>compile</goal></goals>
-                            </execution>
-                        </executions>
-                    </plugin>
-                </plugins>
-            </build>
+            <id>scan-skipped</id>
+            <activation><property><name>skipFluxtion</name></property></activation>
+            <properties>
+                <diamond.generated.exclude>scan-skipped/excludes-nothing</diamond.generated.exclude>
+                <fluxtion.promote.skip>true</fluxtion.promote.skip>
+            </properties>
         </profile>
     </profiles>
 </project>

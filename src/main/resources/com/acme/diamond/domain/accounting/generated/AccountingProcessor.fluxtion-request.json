@@ -1,0 +1,8 @@
+{
+  "format": "fluxtion-request-digest/2",
+  "processor": "com.acme.diamond.domain.accounting.generated.AccountingProcessor",
+  "relocatableBase": null,
+  "requestDigest": "6a864d1bcb9ff3da3ce7c2815166f4daaf438299c56b24072302d14899bd818a",
+  "signed": false,
+  "sourceDigest": "9998e82e2b3da2ffc8135e3633e7b988d93194aec11567509216ef037d3c4ab3"
+}
