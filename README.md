@@ -59,9 +59,7 @@ To force regeneration, sign in using `./mvnw fluxtion:login`, then run `./regen.
 hosted compiler and is a separate operation from running the examples. The script runs the tests and keeps
 the generated headers intact. After renaming a processor, use a clean build to remove old class files.
 
-Versions: BOM **1.1.0** selects runtime/builder API **1.2.0** and builder **1.1.0**; Maven plugin **1.3.5**,
-Spring **6.2.3**, JUnit **5.11.4**. Change the BOM property in `pom.xml` to update the paired Fluxtion
-libraries. The Maven plugin has its own version property.
+Java 21. The root POM sets all versions. Change its BOM property to update the paired Fluxtion libraries; the Maven plugin has its own version property.
 
 The twelve checks cover both diamond definitions, the four domain variants and all six command-line
 runs. Domain values are calculated from the documented formulas, including the duplicate input that
